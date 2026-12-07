@@ -8,40 +8,36 @@
 <meta property="og:description" content="Designing with AI. For people.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="/img/aplazo-pago.webp">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23131513'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-weight='700' font-size='30' text-anchor='middle' fill='%238fc4a3'%3ERM%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f3dff'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-weight='700' font-size='30' text-anchor='middle' fill='%23ffffff'%3ERM%3C/text%3E%3C/svg%3E">
 <title>Rafael Morales · Product Design</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
 /* Layout: an image mosaic hero, then one full-bleed chapter per case (big photo + figures), an about block and a deck request. Tokens from the Rafa Portfolio Deck kit. */
+/* Señal: Swiss grid, pure white, ink and one cobalt. Inter Tight display + Inter text. */
 :root {
-  color-scheme: dark;
-  --ground: #131513; --ground-deep: #0a0b0a; --card: #1e211e; --card-soft: #181a18;
-  --card-strong: #eef0ec; --on-card-strong: #0a0b0a;
-  --ink: #f3f4f1; --ink-muted: #9aa198; --hairline: #2a2e2a;
-  --green-50: #eef2ee; --green-100: #d9e3db; --green-200: #b5c8ba; --green-300: #8aa894;
-  --green-500: #4d7a5e; --green-700: #2c5a40; --green-900: #16301f;
-  --accent: #2e7a52; --on-accent: #ffffff; --accent-ink: #8fc4a3; --on-tint: #16301f;
-  --stone: #8b9088; --on-stone: #0a0b0a; --focus: #8fc4a3;
-  --font-sans: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
-  --radius-s: 10px; --radius-m: 14px; --radius-l: 20px; --radius-pill: 999px;
+  color-scheme: light;
+  --ground: #ffffff; --ground-deep: #ffffff; --card: #f2f2f0; --card-soft: #f7f7f5;
+  --card-strong: #0b0b0c; --on-card-strong: #ffffff;
+  --ink: #0b0b0c; --ink-muted: #5b5b5f; --hairline: #e4e4e2;
+  --green-50: #f0f2ff; --green-100: #e3e7ff; --green-200: #c3cbff; --green-300: #9aa7ff;
+  --green-500: #4a62ff; --green-700: #1f3dff; --green-900: #0c1a8f;
+  --accent: #1f3dff; --on-accent: #ffffff; --accent-ink: #1f3dff; --on-tint: #0c1a8f;
+  --stone: #8a8a8f; --on-stone: #0b0b0c; --focus: #1f3dff;
+  --font-sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Inter Tight", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --radius-s: 0px; --radius-m: 0px; --radius-l: 0px; --radius-pill: 999px;
   --gutter-l: max(16px, env(safe-area-inset-left, 0px));
   --gutter-r: max(16px, env(safe-area-inset-right, 0px));
 }
-@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) {
-  color-scheme: light;
-  --ground: #f3f4f1; --ground-deep: #ffffff; --card: #e4e7e2; --card-soft: #eef0ec;
-  --card-strong: #131513; --on-card-strong: #ffffff;
-  --ink: #0a0b0a; --ink-muted: #565c55; --hairline: #d5d9d3;
-  --accent-ink: #2c5a40; --focus: #2c5a40;
-} }
-:root[data-theme="light"] {
-  color-scheme: light;
-  --ground: #f3f4f1; --ground-deep: #ffffff; --card: #e4e7e2; --card-soft: #eef0ec;
-  --card-strong: #131513; --on-card-strong: #ffffff;
-  --ink: #0a0b0a; --ink-muted: #565c55; --hairline: #d5d9d3;
-  --accent-ink: #2c5a40; --focus: #2c5a40;
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #0b0b0c; --ground-deep: #111113; --card: #17171a; --card-soft: #131315;
+  --card-strong: #f5f5f3; --on-card-strong: #0b0b0c;
+  --ink: #f5f5f3; --ink-muted: #9c9ca3; --hairline: #2a2a2e;
+  --green-100: #1c2350; --on-tint: #e3e7ff;
+  --accent: #3550ff; --accent-ink: #8d9bff; --focus: #8d9bff;
 }
 
 * { box-sizing: border-box; }
@@ -398,6 +394,54 @@ html { scroll-padding-top: 76px; }
 @media (prefers-reduced-motion: reduce) { .strip .co:hover .co-l { transform: none; } }
 .r--art { background: radial-gradient(circle at 50% 45%, #1d2a22, #0c0f0d 70%); }
 .r--art img { object-fit: contain; padding: 4%; }
+/* ---------- Señal ---------- */
+h1, h2, h3, h4, .mark, .num, .big, .contact h2, .c3-over h2 { font-family: var(--font-display); }
+.hero2 h1, .sec-head h2, .case-hero .over h3, .c3-over h2, .req-card h2, .contact h2 { font-weight: 600; letter-spacing: -0.05em; }
+.case-body h4, .how h3, .value h3 { font-weight: 600; }
+.label, .pill, .copy-btn, .dd-menu a span, .timeline .yr, .addr { font-family: var(--font-sans); text-transform: none; letter-spacing: 0; }
+.label { font-size: 14px; }
+.pill { font-size: 14px; font-weight: 500; }
+.mark { font-weight: 600; font-size: 20px; letter-spacing: -0.02em; }
+.top { background: color-mix(in srgb, var(--ground) 92%, transparent); }
+.top .wrap { height: 72px; }
+.hero2 { padding-block: 56px 72px; }
+.hero2 h1 { font-size: clamp(44px, 9.6vw, 148px); line-height: .92; }
+.hero2 .dot { display: inline-block; width: .4em; height: .4em; margin-left: .14em; border-radius: 50%; background: var(--accent); vertical-align: 0; }
+.sgrid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--ink); }
+.sgrid-text { grid-column: span 3; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 24px; }
+.sgrid-text p { margin: 0; font-size: 18px; line-height: 1.45; }
+.sfig { display: flex; flex-direction: column; gap: 10px; color: var(--ink); text-decoration: none; min-width: 0; }
+.sfig img { width: 100%; height: clamp(240px, 21vw, 320px); object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1), filter .4s; }
+.sfig { overflow: hidden; }
+.sfig .cap { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+.sfig .cap b { font-weight: 500; }
+.sfig .cap span { color: var(--ink-muted); }
+.sfig:hover .cap b { color: var(--accent-ink); }
+.sfig--a { grid-column: span 4; } .sfig--c { grid-column: span 3; } .sfig--b { grid-column: span 2; }
+@media (max-width: 900px) { .sgrid { row-gap: 32px; } .sgrid-text { grid-column: 1 / -1; } .sfig--a { grid-column: span 12; } .sfig--c, .sfig--b { grid-column: span 6; } }
+@media (max-width: 600px) { .hero2 h1 { font-size: calc((100vw - 34px) / 9.2); } .sfig img { height: 240px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .sgrid { animation: fadeUp 1s cubic-bezier(.16,1,.3,1) .35s both; }
+  .sfig { animation: fadeUp 1s cubic-bezier(.16,1,.3,1) both; }
+  .sfig--a { animation-delay: .45s; } .sfig--c { animation-delay: .55s; } .sfig--b { animation-delay: .65s; }
+}
+.sec-head { border-top: 1px solid var(--ink); padding-top: 20px; }
+.case-hero .over { background: linear-gradient(to top, rgba(11,11,12,.78), rgba(11,11,12,0)); }
+.case-hero .tags .pill { border-radius: var(--radius-pill); }
+.fact, .ship, .value, .steps li { box-shadow: inset 0 0 0 1px var(--hairline); background: transparent; }
+.value.strong { background: var(--card-strong); box-shadow: none; }
+.chip { background: var(--green-100); color: var(--accent-ink); border-radius: 50%; }
+:root[data-theme="dark"] .chip { color: #c3cbff; }
+.c3 { background: var(--accent); aspect-ratio: auto; min-height: clamp(360px, 40vw, 520px); }
+.c3 > img { display: none; }
+.c3-over { color: #ffffff; }
+.c3-over h2 { font-size: clamp(56px, 11vw, 168px); }
+.c3 .addr code { background: rgba(255,255,255,.16); border-radius: 0; }
+.c3 .copy-btn { background: #ffffff; color: #0b0b0c; font-weight: 600; }
+.contact-mail { color: var(--accent-ink); }
+.strip .co:hover .co-l { filter: grayscale(1) brightness(0) invert(1); }
+:root[data-theme="light"] .strip .co:hover .co-l { filter: grayscale(1) brightness(0); }
+.stat .num { color: var(--ink); }
 </style>
 
 </head>
@@ -424,19 +468,17 @@ html { scroll-padding-top: 76px; }
 <main id="top">
   <section class="hero2">
     <div class="wrap hero2-text">
-      <h1><span class="ln"><span>Designing with AI.</span></span><span class="ln"><span class="hl">For people.</span></span></h1>
-      <div class="hero2-sub">
-        <p>14 years designing financial products for Latin America.<br> Payments, credit and debit, crypto, expense management, ecommerce.</p>
-      </div>
+      <h1><span class="ln"><span>Designing with AI.</span></span><span class="ln"><span>For people.<i class="dot" aria-hidden="true"></i></span></span></h1>
     </div>
-    <div class="reel" aria-label="Product work from Aplazo, Clara and Bitso">
-      <div class="reel-track">
-        <figure class="r r--tall r--low"><img src="img/bitso-12.webp" alt="Bitso app lit by coloured light"></figure>
-        <figure class="r r--wide"><img src="img/aplazo-3.webp" alt="Aplazo onboarding screen on a phone on a blue surface"></figure>
-        <figure class="r r--tall"><img src="img/aplazo-2.webp" style="object-position: 58% 60%" alt="Aplazo QR checkout next to the Aplazo POS Terminal"></figure>
-        <figure class="r r--wide r--low"><img src="img/aplazo-home.webp" style="object-position: 62% 50%" alt="A couple unboxing online orders at home"></figure>
-        <figure class="r r--tall r--high"><img src="img/clara-x5.webp" style="object-position: 50% 35%" alt="Clara supplier payments on a laptop"></figure>
-        <figure class="r r--wide"><img src="img/aplazo-5.webp" alt="Aplazo credit checkout on a phone resting on a chair"></figure>
+    <div class="wrap">
+      <div class="sgrid">
+        <div class="sgrid-text">
+          <p>14 years designing financial products for Latin America. Payments, credit and debit, crypto, expense management, ecommerce.</p>
+          <a class="pill pill--accent hero2-cta" href="#work">See the work</a>
+        </div>
+        <a class="sfig sfig--a" href="#aplazo"><img src="img/aplazo-pago.webp" style="object-position: 50% 72%" alt="A customer pays in a store with the Aplazo app"><span class="cap"><b>Aplazo</b><span>Paying in store</span></span></a>
+        <a class="sfig sfig--c" href="#clara"><img src="img/clara-m1.webp" alt="Clara card app on a phone"><span class="cap"><b>Clara</b><span>Corporate cards</span></span></a>
+        <a class="sfig sfig--b" href="#bitso"><img src="img/bitso-couch.webp" alt="Bitso app on a green sofa"><span class="cap"><b>Bitso</b><span>Crypto</span></span></a>
       </div>
     </div>
   </section>
@@ -717,7 +759,7 @@ document.querySelectorAll('.dd-menu a').forEach(a=>a.addEventListener('click',()
     root.setAttribute('data-theme', t);
     btn.setAttribute('aria-label', t === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
   }
-  apply(saved || (mq && mq.matches ? 'light' : 'dark'));
+  apply(saved || 'light');
   btn.addEventListener('click', function () {
     var t = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
     apply(t);
