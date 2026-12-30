@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palace Host</title>
+<meta name="claude:search" content="Palace Host challenge showcase. SaaS-style left sidebar with four sections; every explanation appears as floating caption cards over the stage. Palace Host: live iPad prototype, tapping a feature shows a caption. Experience mapping: slider of five flow diagrams with an assumptions disclaimer. Look and feel: screens in the iPad with a system card. Metrics: numbered pins on the floor screen with a detail card per metric. Navy, bronze, classic serif.">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Libre+Caslon+Text:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--fog:#f5f5f5;--ink:#102137;--mute:#5b6676;--line:#e6e7ea;--navy:#183456;--bronze:#8a6440}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--fog);color:var(--ink);font:15px/1.55 "DM Sans",system-ui,sans-serif;display:grid;grid-template-columns:240px 1fr;overflow:hidden}
+h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.15;margin:0}
+p{margin:0}img{max-width:100%;height:auto;display:block}button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #6f9bd1;outline-offset:2px}
+[hidden]{display:none!important}
+.side{background:var(--bg);border-right:1px solid var(--line);display:flex;flex-direction:column;height:100vh;padding:20px 14px}
+.side .logo{display:block;color:var(--ink);padding:4px 8px 22px}
+.side .lbl{font-size:12px;color:var(--mute);padding:14px 10px 4px;margin:0}.side .lbl:first-child{padding-top:0}
+.side nav{display:flex;flex-direction:column;gap:2px}
+.side nav button{display:flex;align-items:center;gap:10px;border:0;background:none;text-align:left;border-radius:10px;padding:9px 10px;min-height:40px;color:var(--mute);cursor:pointer;font-weight:500;font-size:14px}
+.side nav button:hover{background:var(--fog);color:var(--ink)}
+.side nav button[aria-selected=true]{background:#eef1f6;color:var(--navy)}
+.side .foot{margin-top:auto;font-size:12px;color:var(--mute);padding:10px}
+.main{position:relative;height:100vh;padding:24px;display:flex}
+.stage{position:relative;flex:1;display:flex;align-items:center;justify-content:center;min-height:0}
+.ipad{position:relative;width:min(100%,calc((100vh - 48px - 44px) * 1.4317 + 44px));background:#16161a;border-radius:clamp(22px,2.4vw,38px);padding:20px;box-shadow:0 0 0 2px #3a3d44,0 30px 60px rgba(16,33,55,.22);transition:width .3s}
+body.m-still .ipad,body.m-metrics .ipad{width:min(calc(100% - 300px),calc((100vh - 48px - 44px) * 1.4317 + 44px));margin-right:300px}
+.screen{position:relative;overflow:hidden;border-radius:14px;background:#f5f5f5;aspect-ratio:1194/834}
+.screen iframe{position:absolute;top:0;left:0;width:1194px;height:834px;border:0;transform-origin:0 0}
+.screen .still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.board{position:absolute;inset:0;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.board img{max-width:100%;max-height:100%;width:auto;height:auto}
+/* floating caption layer */
+.cap-card{position:absolute;z-index:5;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid rgba(16,33,55,.06);border-radius:18px;box-shadow:0 2px 6px rgba(16,33,55,.06),0 24px 60px rgba(16,33,55,.18);padding:18px 20px;max-width:340px}
+.cap-card .k{display:block;font-size:12px;font-weight:500;color:var(--bronze);margin-bottom:6px}
+.cap-card h2{font-size:21px;margin-bottom:6px}
+.cap-card p{color:#3d4757;font-size:14px}
+.cap-card p+p{margin-top:8px}
+.cap-card:has(.x){padding-right:48px}#insp:has(.x){padding-right:20px}#insp h3:first-of-type{padding-right:30px}
+.cap-card .x{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;border:0;background:var(--fog);cursor:pointer;font-size:15px;color:var(--mute)}
+.pop{animation:pop .28s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+#tip{left:0;bottom:8px;max-width:320px}
+#flowCard{left:20px;top:20px}#flowNote{left:20px;bottom:20px;max-width:380px}
+#lfCard{left:0;top:8px;max-width:300px}
+#insp{right:0;top:0;bottom:0;width:300px;max-width:none;overflow-y:auto}
+#insp h3{font-size:16px;margin:16px 0 8px}#insp h3:first-of-type{margin-top:0}
+#metCard{right:0;top:50%;transform:translateY(-50%);width:300px;max-width:none}
+#metCard.pop{animation:none}
+#metHead{left:0;top:8px;max-width:300px}
+.mrow{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin-top:12px;font-size:13px}
+.mrow dt{color:var(--mute)}.mrow dd{margin:0;color:var(--ink)}
+.pager{position:absolute;z-index:5;left:50%;bottom:8px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.96);border-radius:999px;padding:6px;box-shadow:0 12px 36px rgba(16,33,55,.18)}
+body.m-still .pager,body.m-metrics .pager{left:calc(50% - 150px)}
+body.m-flow .pager{bottom:20px}
+.pager button{width:36px;height:36px;border-radius:50%;border:0;background:var(--fog);font-size:18px;cursor:pointer}
+.pager span{font-size:13px;color:var(--mute);padding:0 8px;white-space:nowrap}.pager b{color:var(--ink);font-weight:500}
+.pin{position:absolute;z-index:3;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;border:2px solid #fff;background:var(--navy);color:#fff;font-size:13px;font-weight:500;cursor:pointer;box-shadow:0 4px 14px rgba(16,33,55,.35)}
+.pin[aria-pressed=true]{background:var(--bronze);box-shadow:0 0 0 6px rgba(184,143,105,.35),0 4px 14px rgba(16,33,55,.35)}
+.brand{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--mute)}
+.sw{display:flex;gap:6px}.sw span{flex:1;height:46px;border-radius:10px;padding:6px;font-size:11px;display:flex;align-items:flex-end;border:1px solid var(--line)}
+.type1{font-family:"Libre Caslon Text",Georgia,serif;font-size:22px}
+.icons{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.icons figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:3px;background:var(--fog);border-radius:10px;padding:8px 2px;font-size:10px;color:var(--mute)}
+.objs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.objs figure{margin:0;text-align:center;font-size:10px;color:var(--mute)}
+.dctl{position:absolute;z-index:6;top:8px;right:0;display:flex;gap:8px}
+.dctl button{display:flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.96);font-size:13px;font-weight:500;color:var(--ink);cursor:pointer;box-shadow:0 6px 18px rgba(16,33,55,.1)}
+.ipad:fullscreen,.ipad.fs{position:fixed;inset:0;z-index:50;width:100vw;max-width:none;margin:0;border-radius:0;padding:0;background:#0b1a2e;display:flex;align-items:center;justify-content:center;box-shadow:none}
+.ipad:fullscreen .screen,.ipad.fs .screen{width:min(100vw,calc(100vh * 1.4317));border-radius:0}
+.fsx{display:none;position:absolute;z-index:51;top:14px;left:14px;height:36px;padding:0 14px;border-radius:999px;border:0;background:rgba(255,255,255,.92);font-size:13px;font-weight:500;cursor:pointer}
+.ipad:fullscreen .fsx,.ipad.fs .fsx{display:block}
+@media(max-width:900px){.dctl{position:relative;top:auto;right:auto;justify-content:flex-end;width:100%}}
+.assume{margin:10px 0 0;padding:10px 0 0;border-top:1px solid var(--line);list-style:none;font-size:13px;color:#3d4757;display:grid;gap:4px}
+.assume li{padding-left:14px;position:relative}.assume li::before{content:'';position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--bronze)}
+.cap-card .hint{margin-top:10px;font-size:13px;color:var(--navy);font-weight:500}
+.wide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.wide .frame{position:relative;width:min(100%,calc((100vh - 48px) * 1.99));aspect-ratio:1660/834;border-radius:20px;overflow:hidden;background:#eef0f3;box-shadow:0 30px 60px rgba(16,33,55,.18)}
+.wide iframe{position:absolute;top:0;left:0;width:1660px;height:834px;border:0;transform-origin:0 0}
+#appCard{left:0;top:8px;max-width:520px}
+body.m-app .wide{align-items:flex-end;padding-top:150px}body.m-app .wide .frame{width:min(100%,calc((100vh - 48px - 150px) * 1.99))}
+#decCard{right:0;top:50%;transform:translateY(-50%);width:300px;max-width:none}#decHead{left:0;top:8px;max-width:300px}
+.next{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:20px;padding:0 4%}
+.next .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.next .cap-card{position:relative;max-width:none}
+.next ol{margin:10px 0 0;padding-left:18px;font-size:14px;color:#3d4757;display:grid;gap:4px}
+body.m-dec .ipad{width:min(calc(100% - 300px),calc((100vh - 48px - 44px) * 1.4317 + 44px));margin-right:300px}
+body.m-dec .pager{left:calc(50% - 150px)}
+@media(max-width:900px){.next{position:relative;padding:0}.next .row3{grid-template-columns:1fr}.wide{position:relative}#decCard{transform:none}body.m-dec .ipad{width:100%;margin:0}body.m-dec .pager{left:auto}body{display:block;overflow:auto}.side{height:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px}.side .logo{padding-bottom:10px}.side .lbl,.side .foot{display:none}.side nav{flex-direction:row;flex-wrap:wrap}.main{height:auto;padding:16px}.stage{flex-direction:column;gap:12px}.ipad,body.m-still .ipad,body.m-metrics .ipad{width:100%;margin:0;padding:10px;border-radius:22px}.screen{border-radius:12px}.cap-card,.pager{position:relative;inset:auto;transform:none;max-width:none;width:100%!important}#metCard{transform:none}body.m-still .pager,body.m-metrics .pager{left:auto}.board{position:relative;min-height:240px}.pager{justify-content:space-between}}
+</style>
+</head>
+<body class="m-live">
+<aside class="side">
+<a class="logo" href="#" aria-label="Palace Host"><svg xmlns="http://www.w3.org/2000/svg" viewBox="60 12 500 168" width="132" height="44" role="img" aria-label="Palace Host" style="display:block"><circle cx="310.00" cy="50.00" r="13.30" fill="var(--bronze)"/><path d="M 300.73 29.17 A 22.80 22.80 0 0 1 319.27 29.17" fill="none" stroke="var(--bronze)" stroke-width="6.17" stroke-linecap="round"/><path d="M 330.83 40.73 A 22.80 22.80 0 0 1 330.83 59.27" fill="none" stroke="var(--bronze)" stroke-width="6.17" stroke-linecap="round"/><path d="M 319.27 70.83 A 22.80 22.80 0 0 1 300.73 70.83" fill="none" stroke="var(--bronze)" stroke-width="6.17" stroke-linecap="round"/><path d="M 289.17 59.27 A 22.80 22.80 0 0 1 289.17 40.73" fill="none" stroke="var(--bronze)" stroke-width="6.17" stroke-linecap="round"/><text x="310.00" y="138" text-anchor="middle" font-family="Libre Caslon Text, Georgia, serif" font-size="46" letter-spacing="12" fill="currentColor">PALACE HOST</text><line x1="220.00" y1="166" x2="280.00" y2="166" stroke="var(--bronze)" stroke-width="1"/><line x1="340.00" y1="166" x2="400.00" y2="166" stroke="var(--bronze)" stroke-width="1"/><circle cx="310.00" cy="166" r="2.4" fill="var(--bronze)"/></svg></a>
+<nav role="tablist" aria-label="Sections" aria-orientation="vertical"><p class="lbl" role="presentation">Product</p><button role="tab" aria-selected="true" id="b1" data-mode="live"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M8 19v1M16 19v1"/></svg>Palace Host</button><button role="tab" aria-selected="false" id="b2" data-mode="app"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg>Palace ID link</button><p class="lbl" role="presentation">Process</p><button role="tab" aria-selected="false" id="b3" data-mode="flow"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 6h6a3 3 0 0 1 3 3v0a3 3 0 0 1-3 3h-2a3 3 0 0 0-3 3v0a3 3 0 0 0 3 3h6"/></svg>Experience mapping</button><button role="tab" aria-selected="false" id="b4" data-mode="dec"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="3"/></svg>Design decisions</button><button role="tab" aria-selected="false" id="b5" data-mode="still"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="15.5" cy="10" r="1.3"/><path d="M12 21a2 2 0 0 1 0-4h1.5a2.5 2.5 0 0 0 0-5"/></svg>Look &amp; feel</button><p class="lbl" role="presentation">Outcomes</p><button role="tab" aria-selected="false" id="b6" data-mode="metrics"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Metrics</button><button role="tab" aria-selected="false" id="b7" data-mode="next"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Next steps</button></nav>
+<p class="foot">Restaurant and guests are fictional. The prototype is in Spanish.</p>
+</aside>
+<main class="main">
+<div class="stage" id="stage">
+<div class="ipad" id="ipad"><button type="button" class="fsx" id="fsx">Exit full screen</button><div class="screen" id="screen">
+<iframe id="proto" src="proto/index.html" title="Interactive prototype of the Palace Host app"></iframe>
+<img class="still" id="still" alt="" hidden>
+<div id="pins" hidden></div>
+</div></div>
+<div class="dctl" id="dctl"><button type="button" id="rst"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg>Restart demo</button><button type="button" id="fsb"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Full screen</button></div>
+<div class="board" id="board" hidden><img id="fimg" alt=""></div>
+
+<div class="cap-card" id="tip" role="status" aria-live="polite"><span class="k" id="tipK">The brief</span><h2 id="tipH">A host tool for a 60-seat restaurant</h2><p id="tipP">Tables, reservations and walk-ins on one iPad, for the host at the door.</p><ul class="assume" id="tipA"><li>16 tables: six 2-tops, seven 4-tops, two 6-tops, one 8-top</li><li>60 to 90 minutes per table, by party size</li><li>15 minutes of grace for late bookings</li><li>Dinner peak from 8 to 10 pm</li></ul><p class="hint" id="tipHint">Tap Iniciar sesión to start the shift.</p><button type="button" class="x" aria-label="Close">✕</button></div>
+
+<div class="cap-card" id="flowCard" hidden><button type="button" class="x" aria-label="Close">✕</button><span class="k">Experience mapping</span><h2 id="flowH"></h2><p id="flowP"></p></div>
+<div class="cap-card" id="flowNote" hidden><button type="button" class="x" aria-label="Close">✕</button><span class="k">Built on assumptions</span><p>These maps come from assumptions, not field research. The ideal next step is to interview the host and floor staff, to ground every scenario in a real service and solve both one-off and everyday cases.</p></div>
+
+<div class="cap-card" id="lfCard" hidden><button type="button" class="x" aria-label="Close">✕</button><span class="k">Look &amp; feel</span><h2>One system, every brand</h2><p>Built on the holding's look and feel, as the start of a design system that can scale to every Palace brand.</p><p>It keeps the existing 3D illustration style and uses native iPadOS patterns (Liquid Glass, sheets, SF Symbols, dark mode) to get the most out of the iPad.</p></div>
+<div class="cap-card" id="insp" hidden aria-label="UI system"><button type="button" class="x" aria-label="Close">✕</button>
+<h3>App icon</h3><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="48" height="48" aria-hidden="true" style="flex:none"><rect width="240" height="240" rx="53.7" fill="#183456"/><circle cx="120.00" cy="120.00" r="30.80" fill="#F7F6F1"/><path d="M 98.52 71.76 A 52.80 52.80 0 0 1 141.48 71.76" fill="none" stroke="#F7F6F1" stroke-width="14.30" stroke-linecap="round"/><path d="M 168.24 98.52 A 52.80 52.80 0 0 1 168.24 141.48" fill="none" stroke="#F7F6F1" stroke-width="14.30" stroke-linecap="round"/><path d="M 141.48 168.24 A 52.80 52.80 0 0 1 98.52 168.24" fill="none" stroke="#F7F6F1" stroke-width="14.30" stroke-linecap="round"/><path d="M 71.76 141.48 A 52.80 52.80 0 0 1 71.76 98.52" fill="none" stroke="#F7F6F1" stroke-width="14.30" stroke-linecap="round"/><circle cx="120.00" cy="120.00" r="7.48" fill="#B88F69"/></svg><span>A round table with four chairs, seen from above.</span></div>
+<h3>Color</h3><div class="sw"><span style="background:#183456;color:#fff">Navy</span><span style="background:#102137;color:#fff">Ink</span><span style="background:#f5f5f5;color:#102137">Fog</span><span style="background:#b88f69;color:#102137">Bronze</span></div>
+<h3>Type</h3><p class="type1">8:15 pm · Table 8</p><p style="color:var(--mute);font-size:13px">Libre Caslon for numbers and titles, DM Sans for the rest.</p>
+<h3>3D objects</h3><div class="objs"><figure><img src="img/st-libre.webp" alt="" width="420" height="410"><figcaption>Open</figcaption></figure><figure><img src="img/st-apartada.webp" alt="" width="420" height="410"><figcaption>Held</figcaption></figure><figure><img src="img/st-ocupada.webp" alt="" width="420" height="410"><figcaption>Seated</figcaption></figure><figure><img src="img/st-cuenta.webp" alt="" width="420" height="410"><figcaption>Check</figcaption></figure><figure><img src="img/st-preparar.webp" alt="" width="420" height="410"><figcaption>Reset</figcaption></figure></div>
+<h3>Line icons</h3><div class="icons"><figure><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/></svg><figcaption>Open</figcaption></figure><figure><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h10v17l-5-3.8-5 3.8z"/></svg><figcaption>Held</figcaption></figure><figure><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v18M4.5 3v5a2.5 2.5 0 0 0 5 0V3M17 21V3c-2.2 0-3.5 2.5-3.5 6.5S15 14 17 14"/></svg><figcaption>Seated</figcaption></figure><figure><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><figcaption>Check</figcaption></figure><figure><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3l1.6 4.4L17 9l-4.4 1.6L11 15l-1.6-4.4L5 9l4.4-1.6z"/><path d="M18 14l.8 2.2 2.2.8-2.2.8L18 20l-.8-2.2-2.2-.8 2.2-.8z"/></svg><figcaption>Reset</figcaption></figure><figure><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg><figcaption>Off</figcaption></figure><figure><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><figcaption>Arrival</figcaption></figure><figure><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg><figcaption>Delay</figcaption></figure><figure><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 21h4"/></svg><figcaption>Notify</figcaption></figure><figure><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><figcaption>Customize</figcaption></figure></div>
+</div>
+
+<div class="cap-card" id="metHead" hidden><button type="button" class="x" aria-label="Close">✕</button><span class="k">Metrics</span><h2>What a pilot would prove</h2><p>Five signals, each logged by the app itself. Tap a pin to see where it's measured.</p></div>
+<div class="cap-card" id="metCard" hidden aria-live="polite"><button type="button" class="x" aria-label="Close">✕</button><span class="k" id="mK"></span><h2 id="mH"></h2><p id="mP"></p><dl class="mrow"><dt>Measured by</dt><dd id="mHow"></dd><dt>Pilot goal</dt><dd id="mGoal"></dd><dt>Why it matters</dt><dd id="mWhy"></dd></dl></div>
+
+<div class="wide" id="wide" hidden><div class="frame" id="aframe"><iframe id="appfr" title="Guest app booking that reaches the host iPad" data-src="proto-app/index.html"></iframe></div></div>
+<div class="cap-card" id="appCard" hidden><button type="button" class="x" aria-label="Close">✕</button><span class="k">Palace ID link</span><h2>One ID, guest to host</h2><p>A guest books in the Palace app and the booking lands on the host's iPad seconds later, with room number and notes. One Palace ID for guests and staff.</p></div>
+<div class="cap-card" id="decHead" hidden><button type="button" class="x" aria-label="Close">✕</button><span class="k">Design decisions</span><h2>Five calls that shaped it</h2><p>What I chose, why, and what it costs.</p></div>
+<div class="cap-card" id="decCard" hidden aria-live="polite"><button type="button" class="x" aria-label="Close">✕</button><span class="k" id="dK"></span><h2 id="dH"></h2><p id="dP"></p><dl class="mrow"><dt>Why</dt><dd id="dWhy"></dd><dt>Trade-off</dt><dd id="dCost"></dd></dl></div>
+<div class="next" id="next" hidden>
+<div class="cap-card" style="max-width:520px"><span class="k">Next steps</span><h2>From prototype to service</h2><p>The design rests on assumptions. These steps turn them into evidence.</p></div>
+<div class="row3">
+<div class="cap-card"><span class="k">Weeks 1 to 2</span><h2>Interview and shadow</h2><ol><li>Shadow hosts at Caribeño during two dinner peaks</li><li>Interview hosts, captains and bussers</li><li>Map the real edge cases and rewrite the scenarios</li></ol></div>
+<div class="cap-card"><span class="k">Weeks 3 to 6</span><h2>Pilot one restaurant</h2><ol><li>Run Palace Host next to the current book for a month</li><li>Log the five metrics from day one</li><li>Weekly check-ins with the floor team</li></ol></div>
+<div class="cap-card"><span class="k">What to validate</span><h2>Questions to answer</h2><ol><li>Are AI wait estimates trusted and accurate?</li><li>Does the iso map speed up the first glance?</li><li>Which way to notify guests works best: app, WhatsApp or in person?</li><li>Does the system scale to other Palace brands?</li></ol></div>
+</div></div>
+<div class="pager" id="pager" hidden><button type="button" id="pv" aria-label="Previous">‹</button><span id="cap" aria-live="polite"></span><button type="button" id="nx" aria-label="Next">›</button></div>
+</div>
+</main>
+<script>
+{
+const F=[["img/flow/1.webp", "Host scenarios"], ["img/flow/2.webp", "Service journey"], ["img/flow/3.webp", "Arrival flow"], ["img/flow/4.webp", "Table lifecycle"], ["img/flow/5.webp", "Edge cases"]],S=[["img/screen/01.webp", "The floor at a glance"], ["img/screen/02.webp", "Waitlist with promises"], ["img/screen/04.webp", "A walk-in arrives"], ["img/screen/05.webp", "Before a booking clash"], ["img/screen/03.webp", "Table details"], ["img/screen/06.webp", "Bookings from the guest app"], ["img/screen/08.webp", "A booked arrival"], ["img/screen/07.webp", "The kitchen falls behind"], ["img/screen/09.webp", "Dark mode"], ["img/screen/10.webp", "Teak and linen"], ["img/screen/11.webp", "Light oak"], ["img/screen/12.webp", "Start of shift"]];
+const FD=['Nine situations a host faces in one night, from a quiet open to a full room with a line.','A full service from the host\'s side: before doors open, peak hour and close.','Every way a guest arrives: booking, walk-in, early, late, or with more people.','Each table moves through six states, from set to reset.','Twenty cases that break the happy path, like going offline or a kitchen delay.'];
+const M=[
+ {k:'Promise',h:'Kept promises',p:'Share of waiting parties seated within the time we quoted them.',how:'Quote time vs. seat time on every waitlist entry.',goal:'90% seated within the quote.',why:'A broken quote costs more goodwill than a long one.',x:75,y:14},
+ {k:'Capacity',h:'Empty tables with a line',p:'Minutes a ready table sits empty while someone who fits is waiting.',how:'Time a table is Free while a matching party is on the list.',goal:'Cut idle minutes in half against week one.',why:'Idle seats at peak are lost covers and longer waits.',x:58,y:30},
+ {k:'Bookings',h:'Booking clashes',p:'Times a booked party arrives and their table is taken.',how:'Conflict alerts shown, and the ones the host overrode.',goal:'Zero clashes that reach the guest.',why:'A guest with a booking should never wait at the door.',x:23,y:38},
+ {k:'Speed',h:'Time at the door',p:'Seconds from greeting a guest to a table or a quoted wait.',how:'From opening Registrar llegada to seat or add to list.',goal:'Under 30 seconds.',why:'The first minute sets the tone for the whole dinner.',x:92,y:14},
+ {k:'Flow',h:'Reset time',p:'Minutes from guests leaving to the table being ready again.',how:'Time in Por preparar, per table and per hour.',goal:'Under 8 minutes at peak.',why:'Faster resets turn the same room into more covers.',x:35,y:30}
+];
+const D=[
+ {k:'Map',h:'An isometric floor',p:'The room drawn the way the host sees it, each table showing its state.',why:'Hosts think in places ("the window 2-top"), not lists. Spatial memory speeds up the first glance.',cost:'A fixed camera angle, so the room can\'t rotate freely.',img:0},
+ {k:'Focus',h:'Progressive disclosure',p:'Glance, detail, action. The floor is the hero; the panel opens only when needed.',why:'The host is interrupted every few seconds. Less on screen means fewer wrong taps at the door.',cost:'Some info is one tap away instead of always visible.',img:2},
+ {k:'Native',h:'Liquid Glass, only on controls',p:'Glass for tabs, sheets, alerts and popovers. Tables, lists and numbers stay solid.',why:'Native iPadOS patterns feel familiar and bring Dynamic Type, dark mode and SF Symbols for free.',cost:'Less room for custom brand effects in the UI layer.',img:4},
+ {k:'AI',h:'Suggest, don\'t decide',p:'For walk-ins, the app suggests a wait time and shows the reasons behind it.',why:'An honest quote with visible reasons builds trust, and the host can always override it.',cost:'Needs real service data before estimates are reliable.',img:3},
+ {k:'Color',h:'Blue means act',p:'Brand navy is reserved for the one primary action on screen, like the first Sentar in the list.',why:'At a busy door the next step should be obvious without reading.',cost:'States lean on icons and words more than color.',img:1}
+];
+const TIPS={
+ free:['Ready tables','Green means set and ready. Tap Sentar on the list and the app suggests the best fit.'],
+ held:['Held for a booking','A bronze line shows who is coming and when, so walk-ins never take a booked table.'],
+ check:['Check requested','The app flags tables about to free up, so the next party can be quoted honestly.'],
+ dirty:['Needs reset','Tables waiting for the team show up apart, and reset time feeds the wait estimates.'],
+ occ:['Seated tables','Party size and time at the table, without opening anything.'],
+ legend:['Table states','Six states, one icon each. The legend stays behind this button until you need it.'],
+ zoom:['Pan and zoom','Drag, pinch or use the controls. Tapping a table zooms in and centers it.'],
+ cust:['Make it yours','Pick the furniture style and switch to dark mode for dinner service.'],
+ wait:['Waitlist with honest quotes','Who is next, how long they have waited and whether a promise is about to slip.'],
+ res:['Today\'s bookings','Reservations for the next hour, including the ones made from the Palace guest app.'],
+ add:['One-tap arrival','Booking or walk-in. For walk-ins, the app suggests a wait time and explains why.'],
+ panel:['Only what you need','The panel opens and closes. The floor stays the hero, details appear on demand.'],
+ delay:['Kitchen delay','One tap pushes every quote back and tells the host who to warn.'],
+ seat:['Seat in one tap','The app picks the best table for the party, and Deshacer undoes it for a few seconds.'],
+ login:['Sign in with Palace ID','Staff use the same Palace ID as guests. Restaurant and shift are picked before service, then the floor loads.'],
+ undo:['Undo anything','Every action can be undone right away. No confirmation dialogs at a busy door.']
+};
+const $=id=>document.getElementById(id);
+const sc=$('screen'),fr=$('proto'),st=$('still'),tip=$('tip');
+const fit=()=>{fr.style.transform='scale('+(sc.clientWidth/1194)+')'};new ResizeObserver(fit).observe(sc);fit();
+let m='live',fi=0,si=0,mi=0,di=0;
+const showTip=(k)=>{const t=TIPS[k];if(!t)return;$('tipK').textContent='Feature';$('tipA').hidden=true;$('tipHint').hidden=true;$('tipH').textContent=t[0];$('tipP').textContent=t[1];tip.hidden=false;tip.classList.remove('pop');void tip.offsetWidth;tip.classList.add('pop')};
+document.querySelectorAll('.cap-card .x').forEach(b=>b.onclick=()=>{b.parentElement.hidden=true});
+const classify=el=>{const b=el.closest('button,[role=button]');if(!b)return null;const a=(b.getAttribute('aria-label')||''),t=b.textContent.trim();
+ if(b.classList.contains('isoT')){if(/Libre/.test(a))return'free';if(/Apartada/.test(a))return'held';if(/cuenta/.test(a))return'check';if(/preparar/.test(a))return'dirty';return'occ'}
+ if(/estado/.test(a))return'legend';if(/Alejar|Acercar|toda la sala/.test(a))return'zoom';if(/Personalizar/.test(a))return'cust';
+ if(/espera/.test(t))return'wait';if(/eserva/.test(t))return'res';if(/Registrar llegada/.test(a+t))return'add';if(/panel/.test(a))return'panel';if(/Retraso/.test(a+t))return'delay';
+ if(/Iniciar sesión|Face ID/.test(t))return'login';if(/Deshacer/.test(a+t))return'undo';if(/^Sentar|Llegó/.test(t))return'seat';return null};
+const hook=()=>{try{const d=fr.contentDocument;if(!d||d.__ph)return;d.__ph=1;d.addEventListener('click',e=>{if(m!=='live')return;const k=classify(e.target);if(k)showTip(k)},true)}catch(e){}};
+fr.addEventListener('load',hook);hook();
+const pins=$('pins');M.forEach((x,i)=>{const b=document.createElement('button');b.className='pin';b.type='button';b.textContent=i+1;b.style.left=x.x+'%';b.style.top=x.y+'%';b.setAttribute('aria-label',x.h);b.onclick=()=>{mi=i;$('metCard').hidden=false;show(0)};pins.appendChild(b)});
+const show=d=>{
+ if(m==='flow'){fi=(fi+d+F.length)%F.length;$('fimg').src=F[fi][0];$('fimg').alt=F[fi][1];$('flowH').textContent=F[fi][1];$('flowP').textContent=FD[fi];$('cap').innerHTML='<b>'+(fi+1)+'</b> of '+F.length}
+ else if(m==='still'){si=(si+d+S.length)%S.length;st.src=S[si][0];st.alt=S[si][1];$('cap').innerHTML='<b>'+S[si][1]+'</b> · '+(si+1)+' of '+S.length}
+ else if(m==='dec'){di=(di+d+D.length)%D.length;const x=D[di];st.src=S[x.img][0];st.alt=S[x.img][1];$('dK').textContent=(di+1)+' · '+x.k;$('dH').textContent=x.h;$('dP').textContent=x.p;$('dWhy').textContent=x.why;$('dCost').textContent=x.cost;$('cap').innerHTML='<b>'+x.h+'</b> · '+(di+1)+' of '+D.length}
+ else if(m==='metrics'){mi=(mi+d+M.length)%M.length;const x=M[mi];$('mK').textContent=(mi+1)+' · '+x.k;$('mH').textContent=x.h;$('mP').textContent=x.p;$('mHow').textContent=x.how;$('mGoal').textContent=x.goal;$('mWhy').textContent=x.why;[...pins.children].forEach((p,i)=>p.setAttribute('aria-pressed',i===mi));$('cap').innerHTML='<b>'+x.h+'</b> · '+(mi+1)+' of '+M.length}
+};
+const af=$('aframe'),afr=$('appfr');const fitApp=()=>{afr.style.transform='scale('+(af.clientWidth/1660)+')'};new ResizeObserver(fitApp).observe(af);
+const mode=mm=>{m=mm;document.body.className='m-'+mm;
+ const sh=(id,on)=>{$(id).hidden=!on};const ipadOn=['live','still','metrics','dec'].includes(mm);
+ sh('ipad',ipadOn);sh('board',mm==='flow');st.hidden=!['still','metrics','dec'].includes(mm);fr.hidden=mm!=='live';sh('pins',mm==='metrics');
+ sh('tip',mm==='live');sh('dctl',mm==='live');sh('flowCard',mm==='flow');sh('flowNote',mm==='flow');sh('lfCard',mm==='still');sh('insp',mm==='still');sh('metHead',mm==='metrics');sh('metCard',mm==='metrics');
+ sh('decHead',mm==='dec');sh('decCard',mm==='dec');sh('wide',mm==='app');sh('appCard',mm==='app');sh('next',mm==='next');
+ sh('pager',['flow','still','metrics','dec'].includes(mm));
+ if(mm==='app'&&!afr.getAttribute('src'))afr.src=afr.dataset.src;
+ if(mm==='metrics'){st.src=S[0][0];st.alt=S[0][1]}
+ show(0);fit();fitApp()};
+const tabs=[...document.querySelectorAll('[role=tab]')];
+const sel=t=>{tabs.forEach(b=>{const on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});mode(t.dataset.mode)};
+tabs.forEach((b,i)=>{b.addEventListener('click',()=>sel(b));b.addEventListener('keydown',e=>{let j=e.key==='ArrowDown'?i+1:e.key==='ArrowUp'?i-1:null;if(j===null)return;e.preventDefault();j=(j+tabs.length)%tabs.length;tabs[j].focus();sel(tabs[j])})});
+$('rst').onclick=()=>{fr.contentWindow.location.reload();$('tipK').textContent='The brief';$('tipH').textContent='A host tool for a 60-seat restaurant';$('tipP').textContent='Tables, reservations and walk-ins on one iPad, for the host at the door.';$('tipA').hidden=false;$('tipHint').hidden=false;tip.hidden=false};
+fr.addEventListener('load',()=>{try{fr.contentDocument.__ph=0}catch(e){};hook()});
+const ip=$('ipad');const exitFs=()=>{if(document.fullscreenElement)document.exitFullscreen();ip.classList.remove('fs');document.body.classList.remove('isfs');setTimeout(fit,50)};
+$('fsb').onclick=()=>{const go=()=>{ip.classList.add('fs');document.body.classList.add('isfs');setTimeout(fit,50)};if(ip.requestFullscreen){ip.requestFullscreen().then(()=>{document.body.classList.add('isfs');setTimeout(fit,50)}).catch(go)}else go()};
+$('fsx').onclick=exitFs;document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement){ip.classList.remove('fs');document.body.classList.remove('isfs')}setTimeout(fit,50)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ip.classList.contains('fs'))exitFs()});
+$('pv').onclick=()=>show(-1);$('nx').onclick=()=>show(1);
+document.addEventListener('keydown',e=>{if(e.target.closest('[role=tablist]'))return;if(e.key==='ArrowRight')show(1);if(e.key==='ArrowLeft')show(-1)});
+sel(tabs[0]);
+}
+</script>
+</body>
+</html>
